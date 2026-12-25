@@ -960,3 +960,118 @@ window.addEventListener('scroll', function() {
         transform: translateY(0) scale(1);
     }
 }
+
+/* ==========================================================================
+   WEDDING IMAGE PLACEMENT (TOP & MIDDLE OF DUAL-COLUMN INVITATION)
+   ========================================================================== */
+
+.dual-invitation-wrapper {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+/* Shared image banner styling for both top and middle placements */
+.logo-container,
+.wedding-image-top,
+.wedding-image-middle {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 18px auto;
+}
+
+/* Top placement: spans full width above both columns */
+.logo-container.top-banner,
+.wedding-image-top {
+    order: -1;
+    flex: 0 0 100%;
+}
+
+/* Middle placement: sits between left (#invitation-kh) and right (#invitation-en) on desktop */
+.logo-container.middle-banner,
+.wedding-image-middle {
+    order: 1;
+    flex: 0 0 auto;
+    width: auto;
+    align-self: center;
+    margin: 0;
+}
+
+.invitation-container#invitation-kh {
+    order: 0;
+    flex: 1 1 420px;
+    min-width: 0;
+}
+
+.invitation-container#invitation-en {
+    order: 2;
+    flex: 1 1 420px;
+    min-width: 0;
+}
+
+.central-logo,
+.wedding-image-top img,
+.wedding-image-middle img {
+    display: block;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 680px;
+    height: auto;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 3px solid var(--secondary-color, #d4af37);
+    box-shadow: 0 8px 22px rgba(163, 42, 42, 0.16);
+}
+
+.wedding-image-middle img {
+    max-width: 240px;
+    max-height: 360px;
+}
+
+/* Tablet & Mobile: stack top image, Khmer card, middle image, English card */
+@media (max-width: 960px) {
+    .dual-invitation-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .logo-container.top-banner,
+    .wedding-image-top {
+        order: 0;
+        width: 100%;
+    }
+
+    .invitation-container#invitation-kh {
+        order: 1;
+        width: 100%;
+        flex: none;
+    }
+
+    .logo-container.middle-banner,
+    .wedding-image-middle {
+        order: 2;
+        width: 100%;
+        margin: 8px auto;
+    }
+
+    .invitation-container#invitation-en {
+        order: 3;
+        width: 100%;
+        flex: none;
+    }
+
+    .wedding-image-middle img {
+        max-width: 100%;
+        max-height: 280px;
+    }
+}
