@@ -1,60 +1,160 @@
 :root {
-    --ceremony-red: #800020;    /* Deep Burgundy */
-    --heritage-gold: #c5a059;   /* Metallic Gold accent */
-    --soft-cream: #fffdf9;      /* Card paper color */
-    --text-dark: #2c2520;       /* High readability text */
+    --ceremony-red: #800020;       /* Deep Burgundy */
+    --heritage-gold: #c5a059;      /* Metallic Gold accent */
+    --soft-cream: #fffdf9;         /* Card paper color */
+    --text-dark: #2c2520;          /* High readability text */
     --accent-red-light: rgba(128, 0, 32, 0.05);
+}
+
+* {
+    box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    padding: 0;
+    padding: 30px 15px;
     background-color: #f7f1e3;
     font-family: 'Hanuman', serif;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     min-height: 100vh;
-    padding: 30px 15px;
     color: var(--text-dark);
 }
 
+/* ==========================================================================
+   DUAL INVITATION LAYOUT + TOP & MIDDLE WEDDING IMAGE
+   ========================================================================== */
+.dual-invitation-wrapper {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+/* Top Image: Full width above both columns */
+.logo-container.top-banner {
+    order: -1;
+    flex: 0 0 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 0 auto 10px;
+}
+
+/* Left Column: Khmer */
+.invitation-container#invitation-kh {
+    order: 0;
+    flex: 1 1 460px;
+    min-width: 0;
+    margin: 0;
+}
+
+/* Middle Image: Between Khmer & English columns on desktop */
+.logo-container.middle-banner {
+    order: 1;
+    flex: 0 0 auto;
+    width: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-self: center;
+    margin: 0;
+}
+
+/* Right Column: English */
+.invitation-container#invitation-en {
+    order: 2;
+    flex: 1 1 460px;
+    min-width: 0;
+    margin: 0;
+    font-family: 'Poppins', sans-serif, -apple-system, BlinkMacSystemFont;
+}
+
+.central-logo {
+    display: block;
+    margin: 0 auto;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 3px solid var(--heritage-gold);
+    box-shadow: 0 10px 26px rgba(128, 0, 32, 0.16);
+}
+
+.top-banner .central-logo {
+    max-width: 680px;
+    max-height: 440px;
+}
+
+.middle-banner .central-logo {
+    max-width: 240px;
+    max-height: 360px;
+}
+
+/* ==========================================================================
+   INVITATION CARD BASE
+   ========================================================================== */
 .invitation-container {
     background-color: var(--soft-cream);
-    max-width: 650px;
     width: 100%;
-    padding: 40px 40px;
+    max-width: 650px;
+    padding: 40px 34px;
     border: 3px solid var(--heritage-gold);
     outline: 12px double var(--heritage-gold);
     outline-offset: -20px;
     box-shadow: 0 15px 50px rgba(139, 110, 61, 0.15);
     text-align: center;
     position: relative;
-    box-sizing: border-box;
 }
 
 /* Structural Image Wrappers */
-.khmer-sticker-header, .khmer-sticker-footer {
+.khmer-sticker-header,
+.khmer-sticker-footer {
     width: 100%;
     display: block;
 }
-.khmer-sticker-header { margin-bottom: 25px; }
-.khmer-sticker-footer { margin-top: 35px; }
 
-.khmer-sticker-header img, .khmer-sticker-footer img {
+.khmer-sticker-header { margin-bottom: 22px; }
+.khmer-sticker-footer { margin-top: 30px; }
+
+.khmer-sticker-header img,
+.khmer-sticker-footer img {
     width: 100%;
     height: auto;
     border-radius: 4px;
 }
 
-/* Typography elements */
+/* ==========================================================================
+   TYPOGRAPHY
+   ========================================================================== */
 .title-moul {
     font-family: 'Moul', serif;
     color: var(--ceremony-red);
-    font-size: 1.4rem;
-    margin-bottom: 35px;
+    font-size: 1.35rem;
+    margin-bottom: 30px;
     line-height: 1.8;
-    text-shadow: 1px 1px 1px rgba(0,0,0,0.05);
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.05);
+}
+
+#invitation-en .title-moul {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    line-height: 1.35;
+    font-size: 1.55rem;
+}
+
+#invitation-en .couple-name,
+#invitation-en .parent-names,
+#invitation-en .side-title {
+    font-family: 'Poppins', sans-serif;
 }
 
 .parents-section-title {
@@ -67,8 +167,8 @@ body {
 .parents-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 30px;
-    margin-bottom: 35px;
+    gap: 24px;
+    margin-bottom: 32px;
     font-size: 1rem;
     line-height: 1.8;
 }
@@ -89,9 +189,9 @@ body {
 }
 
 .ceremony-text {
-    font-size: 1.05rem;
-    margin: 35px 0;
-    line-height: 1.9;
+    font-size: 1.02rem;
+    margin: 30px 0;
+    line-height: 1.85;
     text-align: center;
 }
 
@@ -100,13 +200,13 @@ body {
     color: var(--ceremony-red);
 }
 
-/* Center Names Layout card */
+/* Couple Names Card */
 .couple-container {
-    margin: 40px 0;
+    margin: 34px 0;
     padding: 20px;
     background: var(--accent-red-light);
     border-radius: 8px;
-    border: 1px solid rgba(197, 160, 89, 0.2);
+    border: 1px solid rgba(197, 160, 89, 0.25);
 }
 
 .couple-label {
@@ -132,9 +232,9 @@ body {
     line-height: 1;
 }
 
-/* Schedule Card Layouts */
+/* Date & Time Section */
 .datetime-section {
-    margin: 35px 0;
+    margin: 30px 0;
     padding: 15px 0;
     border-top: 1px solid rgba(197, 160, 89, 0.3);
     border-bottom: 1px solid rgba(197, 160, 89, 0.3);
@@ -148,60 +248,100 @@ body {
 }
 
 .datetime-date {
-    margin: 5px 0; 
-    font-size: 1.1rem; 
+    margin: 5px 0;
+    font-size: 1.08rem;
     font-weight: bold;
 }
 
 .lunar-date {
-    font-size: 0.95rem; 
-    color: #555; 
+    font-size: 0.92rem;
+    color: #555;
     font-weight: normal;
     display: block;
     margin-top: 4px;
 }
 
-/* Timeline Program Layout (Optimized for Full Height Display) */
+/* ==========================================================================
+   PROGRAM TOGGLE BUTTON & TIMELINE
+   ========================================================================== */
 .program-wrapper {
-    margin: 25px 0;
+    background: rgba(255, 253, 248, 0.92);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(184, 134, 11, 0.3);
+    border-radius: 16px;
+    padding: 20px 18px;
+    margin: 22px 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
 }
 
 .btn-program-toggle {
-    background-color: transparent;
-    border: 2px solid var(--heritage-gold);
-    color: var(--ceremony-red);
-    font-family: 'Hanuman', serif;
-    font-weight: bold;
-    padding: 14px 20px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.2s ease-in-out;
-    font-size: 1rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     width: 100%;
-    box-sizing: border-box;
+    padding: 15px 20px;
+    margin: 10px 0;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #7a0000 0%, #a37209 50%, #8b0000 100%);
+    background-size: 200% 200%;
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    border-radius: 12px;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(139, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    animation: gradientShift 6s ease infinite;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
 .btn-program-toggle:hover {
-    background-color: var(--ceremony-red);
-    color: #ffffff;
-    border-color: var(--ceremony-red);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(184, 134, 11, 0.38);
+    border-color: rgba(255, 215, 0, 0.85);
 }
 
+.btn-program-toggle:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+.btn-program-toggle .toggle-icon {
+    display: inline-block;
+    font-size: 0.85rem;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-program-toggle.active .toggle-icon {
+    transform: rotate(180deg);
+}
+
+/* Timeline Accordion States */
 .timeline-container {
-    display: block; /* Forced block context to show fully on screen */
-    max-height: max-content; /* Dynamically sizes to fit all 4 days flawlessly */
-    opacity: 1;
-    margin-top: 25px;
+    display: block;
+    margin-top: 18px;
     background: #fffefb;
     border: 1px solid rgba(197, 160, 89, 0.3);
-    border-radius: 6px;
-    padding: 24px;
+    border-radius: 10px;
+    padding: 20px 16px;
     text-align: left;
-    box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
-    box-sizing: border-box;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.02);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.35s ease;
 }
 
-/* The display:none property acts instantly when clicked to pull the program out of view flow */
 .timeline-container.collapsed {
     display: none !important;
 }
@@ -210,8 +350,7 @@ body {
     font-family: 'Moul', serif;
     font-size: 0.95rem;
     color: var(--ceremony-red);
-    margin-top: 0;
-    margin-bottom: 20px;
+    margin: 0 0 18px;
     text-align: center;
     border-bottom: 1px solid var(--heritage-gold);
     padding-bottom: 8px;
@@ -220,35 +359,36 @@ body {
 .timeline-item {
     display: flex;
     align-items: baseline;
-    padding: 12px 0;
-    border-left: 2px solid var(--heritage-gold);
-    margin-left: 15px;
     position: relative;
+    padding: 12px 14px 12px 18px;
+    margin-bottom: 10px;
+    background: #ffffff;
+    border-radius: 8px;
+    border-left: 4px solid #b8860b;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.timeline-item::before {
-    content: '';
-    position: absolute;
-    left: -6px;
-    top: 18px;
-    width: 10px;
-    height: 10px;
-    background: var(--soft-cream);
-    border: 2px solid var(--ceremony-red);
-    border-radius: 50%;
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-item:hover {
+    transform: translateX(3px);
+    box-shadow: 0 4px 12px rgba(184, 134, 11, 0.14);
 }
 
 .time-badge {
     font-weight: bold;
     color: var(--ceremony-red);
-    min-width: 120px;
-    padding-left: 15px;
-    font-size: 0.95rem;
+    min-width: 112px;
+    padding-right: 10px;
+    font-size: 0.92rem;
     flex-shrink: 0;
 }
 
 .timeline-content {
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     color: #333;
     line-height: 1.5;
     word-break: break-word;
@@ -268,16 +408,33 @@ body {
 
 .highlight-banquet {
     background: var(--accent-red-light);
-    border-radius: 4px;
 }
 
-/* Location and Button Components */
+.timeline-container:not(.collapsed) .timeline-item,
+.timeline-container.expanded .timeline-item {
+    animation: slideUpFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUpFade {
+    0% {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================================
+   LOCATION, BLESSING & BACK TO TOP
+   ========================================================================== */
 .location-section {
     background-color: rgba(128, 0, 32, 0.02);
     border: 1px solid var(--heritage-gold);
-    padding: 25px 20px;
-    margin: 35px 0;
-    border-radius: 4px;
+    padding: 22px 18px;
+    margin: 30px 0 18px;
+    border-radius: 8px;
 }
 
 .location-title {
@@ -297,758 +454,47 @@ body {
 }
 
 .location-sub {
-    font-size: 0.95rem; 
-    color: #555; 
-    display: block; 
+    font-size: 0.94rem;
+    color: #555;
+    display: block;
     margin-top: 5px;
-}
-
-.btn-link {
-    display: inline-block;
-    background-color: var(--ceremony-red);
-    color: white;
-    padding: 16px 40px;
-    text-decoration: none;
-    border-radius: 50px;
-    font-weight: bold;
-    font-size: 1rem;
-    transition: all 0.3s ease;
-    cursor: pointer;
-    border: 2px solid transparent;
-    font-family: 'Hanuman', serif;
-    box-shadow: 0 4px 15px rgba(128, 0, 32, 0.2);
-}
-
-.btn-link:hover {
-    background-color: white;
-    color: var(--ceremony-red);
-    border: 2px solid var(--ceremony-red);
-    box-shadow: 0 4px 15px rgba(128, 0, 32, 0.1);
 }
 
 .blessing {
     font-family: 'Moul', serif;
     font-size: 0.9rem;
     color: var(--heritage-gold);
-    margin-top: 35px;
+    margin-top: 30px;
     line-height: 1.8;
 }
 
-@media (max-width: 480px) {
-    .parents-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-    .invitation-container {
-        padding: 30px 15px;
-    }
-    .timeline-item {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 8px 0;
-    }
-    .time-badge {
-        min-width: auto;
-        padding-left: 15px;
-        margin-bottom: 2px;
-    }
-    .timeline-content {
-        padding-left: 15px;
-    }
-}
-
-/* ==========================================================================
-   Dual Invitation Side-by-Side Grid Extension
-   ========================================================================== */
-
-/* Wrapper for side-by-side layout */
-.dual-invitation-wrapper {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px;
-    max-width: 1400px;
-    margin: 20px auto;
-    padding: 0 15px;
-    align-items: start;
-}
-
-/* Ensure child invitation containers fill grid cells evenly */
-.dual-invitation-wrapper > .invitation-container {
-    width: 100%;
-    box-sizing: border-box;
-    margin: 0; /* Reset any existing auto margin */
-}
-
-/* Specific styling adjustments for the English side */
-#invitation-en {
-    font-family: 'Poppins', sans-serif, -apple-system, BlinkMacSystemFont;
-}
-
-#invitation-en .title-moul {
-    font-family: 'Poppins', sans-serif;
+#scrollTopBtn {
+    background: linear-gradient(135deg, var(--ceremony-red), #a37209);
+    color: #ffffff;
+    border: 1px solid var(--heritage-gold);
+    border-radius: 30px;
+    padding: 10px 18px;
+    font-family: 'Hanuman', serif;
+    font-size: 0.9rem;
     font-weight: 700;
-    line-height: 1.3;
-}
-
-#invitation-en .couple-name,
-#invitation-en .parent-names,
-#invitation-en .side-title {
-    font-family: 'Poppins', sans-serif;
-}
-
-/* Program Toggle Button Variants */
-.btn-toggle-kh,
-.btn-toggle-en {
-    width: 100%;
     cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-/* Timeline smooth expansion behavior */
-.timeline-container {
-    transition: max-height 0.5s ease-in-out, opacity 0.4s ease-in-out, visibility 0.4s;
-    overflow: hidden;
-}
-
-.timeline-container.collapsed {
-    display: none;
+    box-shadow: 0 4px 14px rgba(128, 0, 32, 0.3);
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
    ========================================================================== */
-
-/* Tablet & Smaller Screens: Stack invitations vertically */
-@media screen and (max-width: 1024px) {
-    .dual-invitation-wrapper {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        max-width: 700px;
-    }
-}
-
-/* Mobile Devices */
-@media screen and (max-width: 480px) {
-    .dual-invitation-wrapper {
-        padding: 0 10px;
-        margin: 10px auto;
-        gap: 25px;
-    }
-}
-
-/* ==========================================================================
-   Dual Invitation Side-by-Side Layout Extension
-   ========================================================================== */
-
-/* Main Container Grid Wrapper */
-.dual-invitation-wrapper {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px;
-    max-width: 1400px;
-    margin: 20px auto;
-    padding: 0 15px;
-    align-items: start;
-    box-sizing: border-box;
-}
-
-/* Force Individual Columns to behave as equal-width Grid Cells */
-.dual-invitation-wrapper > .invitation-container {
-    width: 100%;
-    margin: 0; /* Clears single-column centering margins */
-    box-sizing: border-box;
-}
-
-/* English Version Font Hierarchy Adjustments */
-#invitation-en {
-    font-family: 'Poppins', sans-serif, -apple-system, BlinkMacSystemFont;
-}
-
-#invitation-en .title-moul {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;
-    line-height: 1.3;
-    font-size: 1.6rem;
-}
-
-#invitation-en .couple-name,
-#invitation-en .parent-names,
-#invitation-en .side-title {
-    font-family: 'Poppins', sans-serif;
-}
-
-/* Toggle Buttons for Program Schedule */
-.btn-program-toggle {
-    display: inline-block;
-    width: 100%;
-    padding: 12px 20px;
-    margin: 15px 0;
-    font-size: 1rem;
-    font-weight: 600;
-    text-align: center;
-    border: 2px solid #b8860b;
-    border-radius: 8px;
-    background-color: #fff8dc;
-    color: #8b0000;
-    cursor: pointer;
-    transition: all 0.3s ease-in-out;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
-
-.btn-program-toggle:hover {
-    background-color: #b8860b;
-    color: #ffffff;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-}
-
-/* Program Timeline Container & Collapsed Animation */
-.timeline-container {
-    max-height: 5000px; /* High value to allow full expansion */
-    opacity: 1;
-    overflow: hidden;
-    transition: max-height 0.6s cubic-bezier(0, 1, 0, 1), opacity 0.4s ease-in-out, visibility 0.4s ease-in-out;
-    visibility: visible;
-}
-
-.timeline-container.collapsed {
-    max-height: 0 !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-}
-
-/* Program List Styling Inside Container */
-.program-wrapper {
-    margin: 15px 0;
-}
-
-.timeline-main-title {
-    text-align: center;
-    margin-bottom: 15px;
-    color: #8b0000;
-    font-size: 1.1rem;
-}
-
-/* ==========================================================================
-   Responsive Breakpoints (Tablet & Mobile Adaptation)
-   ========================================================================== */
-
-/* Tablet Screens (1024px and below): Stack dual cards vertically */
-@media screen and (max-width: 1024px) {
-    .dual-invitation-wrapper {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        max-width: 750px;
-    }
-}
-
-/* Mobile Devices (480px and below): Adjust spacing & fonts */
-@media screen and (max-width: 480px) {
-    .dual-invitation-wrapper {
-        padding: 0 8px;
-        margin: 10px auto;
-        gap: 25px;
-    }
-
-    .btn-program-toggle {
-        font-size: 0.9rem;
-        padding: 10px 12px;
-    }
-
-    #invitation-en .title-moul {
-        font-size: 1.3rem;
-    }
-}
-
-/* ==========================================================================
-   Modern Interactive Program Toggle & Smooth Expansion Styles
-   ========================================================================== */
-
-/* Modern Glowing Toggle Button */
-.btn-program-toggle {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    padding: 14px 22px;
-    margin: 18px 0;
-    font-size: 1.05rem;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-    color: #ffffff;
-    background: linear-gradient(135deg, #8b0000 0%, #b8860b 100%);
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    overflow: hidden;
-    box-shadow: 0 4px 15px rgba(139, 0, 0, 0.25);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-}
-
-/* Subtle Shimmer Hover Effect */
-.btn-program-toggle::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: linear-gradient(
-        45deg,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.2) 50%,
-        rgba(255, 255, 255, 0) 100%
-    );
-    transform: rotate(30deg) translateY(-100%);
-    transition: transform 0.6s ease;
-}
-
-.btn-program-toggle:hover::before {
-    transform: rotate(30deg) translateY(100%);
-}
-
-.btn-program-toggle:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(184, 134, 11, 0.35);
-}
-
-.btn-program-toggle:active {
-    transform: scale(0.98);
-}
-
-/* Animated Chevron/Icon indicator inside the button */
-.btn-program-toggle .toggle-icon {
-    display: inline-block;
-    margin-left: 8px;
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.btn-program-toggle.active .toggle-icon {
-    transform: rotate(180deg);
-}
-
-/* Smooth Accordion Expansion Container */
-.timeline-container {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    visibility: hidden;
-    transition: grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-                opacity 0.4s ease-in-out,
-                visibility 0.4s ease-in-out,
-                margin 0.4s ease;
-    margin-top: 0;
-}
-
-/* Internal wrapper required for CSS Grid smooth height animation */
-.timeline-inner-wrapper {
-    overflow: hidden;
-    padding: 0 5px;
-}
-
-/* Expanded State */
-.timeline-container:not(.collapsed),
-.timeline-container.expanded {
-    grid-template-rows: 1fr;
-    opacity: 1;
-    visibility: visible;
-    margin-top: 15px;
-}
-
-/* Staggered Entrance Animation for Timeline Items */
-.timeline-container:not(.collapsed) .timeline-item,
-.timeline-container.expanded .timeline-item {
-    animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Item Delay Sequence */
-.timeline-container .timeline-item:nth-child(1) { animation-delay: 0.10s; }
-.timeline-container .timeline-item:nth-child(2) { animation-delay: 0.18s; }
-.timeline-container .timeline-item:nth-child(3) { animation-delay: 0.26s; }
-.timeline-container .timeline-item:nth-child(4) { animation-delay: 0.34s; }
-.timeline-container .timeline-item:nth-child(5) { animation-delay: 0.42s; }
-.timeline-container .timeline-item:nth-child(n+6) { animation-delay: 0.50s; }
-
-/* Timeline Entry Slide Animation Keyframes */
-@keyframes slideUpFade {
-    0% {
-        opacity: 0;
-        transform: translateY(18px) scale(0.98);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-/* Card Container Modern Polish */
-.program-wrapper {
-    background: rgba(255, 253, 248, 0.85);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(184, 134, 11, 0.25);
-    border-radius: 14px;
-    padding: 20px 18px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-}
-
-/**
- * Opens the wedding reception venue location marker inside a new browser tab.
- */
-function openMap() {
-    const locationUrl = "https://tharahuokaing.github.io/restaurant1/";
-    window.open(locationUrl, '_blank');
-}
-
-/**
- * Syncs button active states and icon animations.
- */
-function updateButtonState(buttonSelector, isExpanded) {
-    const btn = document.querySelector(buttonSelector);
-    if (btn) {
-        if (isExpanded) {
-            btn.classList.add("active");
-        } else {
-            btn.classList.remove("active");
-        }
-    }
-}
-
-/**
- * Toggles the visibility and modern animation of the Khmer program timeline.
- */
-function toggleProgramKh() {
-    const timelineKh = document.getElementById("weddingTimelineKh");
-    const timelineEn = document.getElementById("weddingTimelineEn");
-
-    if (timelineKh) {
-        const isCollapsed = timelineKh.classList.contains("collapsed");
-        
-        if (isCollapsed) {
-            timelineKh.classList.remove("collapsed");
-            timelineKh.classList.add("expanded");
-        } else {
-            timelineKh.classList.add("collapsed");
-            timelineKh.classList.remove("expanded");
-        }
-
-        const isNowExpanded = !isCollapsed ? false : true;
-        updateButtonState(".btn-toggle-kh", isNowExpanded);
-
-        // Keep English column in sync if present
-        if (timelineEn) {
-            if (isNowExpanded) {
-                timelineEn.classList.remove("collapsed");
-                timelineEn.classList.add("expanded");
-            } else {
-                timelineEn.classList.add("collapsed");
-                timelineEn.classList.remove("expanded");
-            }
-            updateButtonState(".btn-toggle-en", isNowExpanded);
-        }
-    }
-}
-
-/**
- * Toggles the visibility and modern animation of the English program timeline.
- */
-function toggleProgramEn() {
-    const timelineEn = document.getElementById("weddingTimelineEn");
-    const timelineKh = document.getElementById("weddingTimelineKh");
-
-    if (timelineEn) {
-        const isCollapsed = timelineEn.classList.contains("collapsed");
-
-        if (isCollapsed) {
-            timelineEn.classList.remove("collapsed");
-            timelineEn.classList.add("expanded");
-        } else {
-            timelineEn.classList.add("collapsed");
-            timelineEn.classList.remove("expanded");
-        }
-
-        const isNowExpanded = !isCollapsed ? false : true;
-        updateButtonState(".btn-toggle-en", isNowExpanded);
-
-        // Keep Khmer column in sync if present
-        if (timelineKh) {
-            if (isNowExpanded) {
-                timelineKh.classList.remove("collapsed");
-                timelineKh.classList.add("expanded");
-            } else {
-                timelineKh.classList.add("collapsed");
-                timelineKh.classList.remove("expanded");
-            }
-            updateButtonState(".btn-toggle-kh", isNowExpanded);
-        }
-    }
-}
-
-/**
- * Legacy toggle function to handle both containers simultaneously.
- */
-function toggleProgram() {
-    toggleProgramKh();
-}
-
-/**
- * Smoothly scrolls the window view back to the top of the page.
- */
-function scrollToTop() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-/**
- * Monitors scroll position to display or hide the floating back-to-top button dynamically.
- */
-window.addEventListener('scroll', function() {
-    const scrollTopBtn = document.getElementById('scrollTopBtn');
-    if (scrollTopBtn) {
-        if (window.scrollY > 300) {
-            scrollTopBtn.style.display = "block";
-        } else {
-            scrollTopBtn.style.display = "none";
-        }
-    }
-});
-
-/* ==========================================================================
-   Advanced Interactive UI Animations for Wedding Program Toggle
-   ========================================================================== */
-
-/* Button Styling with Continuous Ambient Light Sweep */
-.btn-program-toggle {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    width: 100%;
-    padding: 16px 24px;
-    margin: 18px 0;
-    font-size: 1.05rem;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-    color: #ffffff;
-    background: linear-gradient(135deg, #7a0000 0%, #a37209 50%, #8b0000 100%);
-    background-size: 200% 200%;
-    border: 1px solid rgba(255, 215, 0, 0.4);
-    border-radius: 14px;
-    cursor: pointer;
-    overflow: hidden;
-    box-shadow: 0 6px 18px rgba(139, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
-    animation: gradientShift 6s ease infinite;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-}
-
-/* Ambient Subtle Background Pulse */
-@keyframes gradientShift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
-/* Hover and Active Feedback */
-.btn-program-toggle:hover {
-    transform: translateY(-3px) scale(1.01);
-    box-shadow: 0 10px 25px rgba(184, 134, 11, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-    border-color: rgba(255, 215, 0, 0.8);
-}
-
-.btn-program-toggle:active {
-    transform: translateY(1px) scale(0.98);
-    box-shadow: 0 3px 10px rgba(139, 0, 0, 0.3);
-}
-
-/* Rotating Toggle Arrow Indicator */
-.btn-program-toggle .toggle-icon {
-    display: inline-block;
-    font-size: 0.85rem;
-    transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
-
-.btn-program-toggle.active .toggle-icon {
-    transform: rotate(180deg);
-}
-
-/* Smooth Accordion Container (Uses Grid trick for zero-fixed-height jumps) */
-.timeline-container {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    visibility: hidden;
-    transition: grid-template-rows 0.55s cubic-bezier(0.4, 0, 0.2, 1),
-                opacity 0.45s ease,
-                visibility 0.45s ease,
-                margin 0.45s ease;
-    margin-top: 0;
-}
-
-.timeline-inner-wrapper {
-    overflow: hidden;
-    padding: 2px;
-}
-
-/* Expanded State */
-.timeline-container:not(.collapsed),
-.timeline-container.expanded {
-    grid-template-rows: 1fr;
-    opacity: 1;
-    visibility: visible;
-    margin-top: 16px;
-}
-
-/* Styled Card Wrapper inside Container */
-.program-wrapper {
-    background: rgba(255, 253, 248, 0.92);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(184, 134, 11, 0.3);
-    border-radius: 16px;
-    padding: 22px 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-}
-
-/* Timeline Row Elements with Gold Border Highlight */
-.timeline-item {
-    position: relative;
-    padding: 12px 16px 12px 20px;
-    margin-bottom: 12px;
-    background: #ffffff;
-    border-radius: 10px;
-    border-left: 4px solid #b8860b;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.timeline-item:last-child {
-    margin-bottom: 0;
-}
-
-.timeline-item:hover {
-    transform: translateX(4px);
-    box-shadow: 0 4px 12px rgba(184, 134, 11, 0.15);
-}
-
-/* Staggered Slide-In Animation for Each Item */
-.timeline-container:not(.collapsed) .timeline-item,
-.timeline-container.expanded .timeline-item {
-    animation: slideUpFade 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.timeline-container .timeline-item:nth-child(1) { animation-delay: 0.08s; }
-.timeline-container .timeline-item:nth-child(2) { animation-delay: 0.16s; }
-.timeline-container .timeline-item:nth-child(3) { animation-delay: 0.24s; }
-.timeline-container .timeline-item:nth-child(4) { animation-delay: 0.32s; }
-.timeline-container .timeline-item:nth-child(5) { animation-delay: 0.40s; }
-.timeline-container .timeline-item:nth-child(n+6) { animation-delay: 0.48s; }
-
-@keyframes slideUpFade {
-    0% {
-        opacity: 0;
-        transform: translateY(22px) scale(0.96);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-/* ==========================================================================
-   WEDDING IMAGE PLACEMENT (TOP & MIDDLE OF DUAL-COLUMN INVITATION)
-   ========================================================================== */
-
-.dual-invitation-wrapper {
-    width: 100%;
-    max-width: 1280px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 24px;
-}
-
-/* Shared image banner styling for both top and middle placements */
-.logo-container,
-.wedding-image-top,
-.wedding-image-middle {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    margin: 18px auto;
-}
-
-/* Top placement: spans full width above both columns */
-.logo-container.top-banner,
-.wedding-image-top {
-    order: -1;
-    flex: 0 0 100%;
-}
-
-/* Middle placement: sits between left (#invitation-kh) and right (#invitation-en) on desktop */
-.logo-container.middle-banner,
-.wedding-image-middle {
-    order: 1;
-    flex: 0 0 auto;
-    width: auto;
-    align-self: center;
-    margin: 0;
-}
-
-.invitation-container#invitation-kh {
-    order: 0;
-    flex: 1 1 420px;
-    min-width: 0;
-}
-
-.invitation-container#invitation-en {
-    order: 2;
-    flex: 1 1 420px;
-    min-width: 0;
-}
-
-.central-logo,
-.wedding-image-top img,
-.wedding-image-middle img {
-    display: block;
-    margin: 0 auto;
-    width: 100%;
-    max-width: 680px;
-    height: auto;
-    max-height: 420px;
-    object-fit: cover;
-    border-radius: 16px;
-    border: 3px solid var(--secondary-color, #d4af37);
-    box-shadow: 0 8px 22px rgba(163, 42, 42, 0.16);
-}
-
-.wedding-image-middle img {
-    max-width: 240px;
-    max-height: 360px;
-}
-
-/* Tablet & Mobile: stack top image, Khmer card, middle image, English card */
-@media (max-width: 960px) {
+@media screen and (max-width: 1180px) {
     .dual-invitation-wrapper {
         flex-direction: column;
         align-items: center;
-        gap: 18px;
+        gap: 22px;
     }
 
-    .logo-container.top-banner,
-    .wedding-image-top {
+    .logo-container.top-banner {
         order: 0;
         width: 100%;
+        margin-bottom: 4px;
     }
 
     .invitation-container#invitation-kh {
@@ -1057,11 +503,10 @@ window.addEventListener('scroll', function() {
         flex: none;
     }
 
-    .logo-container.middle-banner,
-    .wedding-image-middle {
+    .logo-container.middle-banner {
         order: 2;
         width: 100%;
-        margin: 8px auto;
+        margin: 6px auto;
     }
 
     .invitation-container#invitation-en {
@@ -1070,8 +515,49 @@ window.addEventListener('scroll', function() {
         flex: none;
     }
 
-    .wedding-image-middle img {
-        max-width: 100%;
-        max-height: 280px;
+    .middle-banner .central-logo {
+        max-width: 650px;
+        max-height: 360px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    body {
+        padding: 14px 8px 30px;
+    }
+
+    .invitation-container {
+        padding: 28px 14px;
+        outline-offset: -14px;
+    }
+
+    .parents-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .timeline-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 12px;
+    }
+
+    .time-badge {
+        min-width: auto;
+        margin-bottom: 3px;
+    }
+
+    .btn-program-toggle {
+        font-size: 0.92rem;
+        padding: 12px 14px;
+    }
+
+    #invitation-en .title-moul {
+        font-size: 1.25rem;
+    }
+
+    .top-banner .central-logo,
+    .middle-banner .central-logo {
+        max-height: 260px;
     }
 }
